@@ -331,13 +331,14 @@ const ll2g=(la,lo)=>[(lo-BB.W)/dLon-0.5,(BB.N-la)/dLat-0.5];
 const g2ll=(x,y)=>[BB.N-(y+0.5)*dLat,BB.W+(x+0.5)*dLon];
 
 /* targets: sector + takeoff band */
+function lowBand(D){const n=Math.max(1,Math.ceil(D/4000)),lo=Math.max(1,hopAngle(D/n,250)-1),hi=hopAngle(D/n,350)+2;return [lo,Math.max(hi,lo+3)];}
 function initTargets(){
 for(const k of SP4){const o=TG[k];const r=gc(CENTER[0],CENTER[1],o.ref[0],o.ref[1]);o.az=r.az;o.dist=r.d;
  const bs=o.cities.concat([o.ref]).map(c=>gc(CENTER[0],CENTER[1],c[0],c[1]).az);
  const rel=bs.map(b=>((b-o.az+540)%360)-180);o.lo=o.az+Math.min(...rel);o.hi=o.az+Math.max(...rel);
- const n=Math.max(1,Math.ceil(o.dist/4000));const a1=hopAngle(o.dist/n,300),a2=hopAngle(o.dist/(n+1),300);o.band=[Math.max(1,a1-1),a2+1];}
+ o.band=lowBand(o.dist);}
 for(const k of ['EUL','NAL']){const o=TG[k],b=TG[o.lp];o.ref=b.ref;o.cities=b.cities;o.az=(b.az+180)%360;o.lo=b.lo+180;o.hi=b.hi+180;o.dist=40030-b.dist;
- const n=Math.ceil(o.dist/4000);const a1=hopAngle(o.dist/n,300),a2=hopAngle(o.dist/(n+1),300);o.band=[Math.max(1,a1-1),a2+1];}
+ o.band=lowBand(o.dist);}
 for(const k of KEYS){const o=TG[k];o.auto=o.band.slice();const v=(S.bandOv||{})[k];if(v&&v[1]>v[0]&&v[0]>=0)o.band=v.slice();}
 }
 function setBox(lat,lon){CENTER=[lat,lon];HEATH=(S.area||18)*500;HALF=HEATH+16000;const f=lat*D2R;MLAT=111132.95-559.82*Math.cos(2*f)+1.175*Math.cos(4*f);MLON=111412.84*Math.cos(f)-93.5*Math.cos(3*f);dLat=RES/MLAT;dLon=RES/MLON;BB={N:lat+HALF/MLAT,S:lat-HALF/MLAT,W:lon-HALF/MLON,E:lon+HALF/MLON};initTargets();try{localStorage.setItem('kdx-ctr',JSON.stringify(CENTER));}catch(e){}}

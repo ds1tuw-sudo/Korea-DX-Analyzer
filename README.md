@@ -41,6 +41,7 @@ Point coordinates in the list are approximate and are snapped to the nearby terr
 - Terrain: a two-ray model (direct plus ground reflection) with seawater or average-ground Fresnel coefficients, and a simple knife-edge loss for blocked directions. Profiles reach 16 km. SRTM includes some building and forest height. Use it to screen sites, not as a replacement for HFTA or NEC.
 - Propagation: a simplified model inspired by VOACAP. Sporadic-E and atmospheric noise are not modelled. Confirm operating plans with VOACAP itself.
 - AWS Terrain Tiles often record tidal flats and shallow water just above 0 m, so they look like land. Raise the sea-level threshold (1–3 m on the west and south coasts) and check with the coastline overlay. The heatmap is computed every 60–150 m and interpolated for display.
+- Takeoff-angle bands use the lowest-order F2 mode (fewest hops, each at most 4,000 km) across F2 heights of 250–350 km, with 1° below and 2° above. You can override them per target in Settings.
 - SA is close to the antipode of Korea, so its bearing sector is very wide.
 
 ## 한국어 요약
