@@ -252,7 +252,7 @@ function cellAdv(G,ix,iy,job,Hh,Ss){
  let tot=0;
  for(const g of job.groups){let s=0,ws=0;
   for(const a of g.az){getProf(G,ix,iy,a.az,Hh,Ss);if(job.nosea)Ss.fill(0);const hzV=P!=='H'?horizonDeg(Hh,Av):0,hzH=P!=='V'?horizonDeg(Hh,Ah):0;
-   for(let j=0;j<g.angles.length;j++){let d=antGain(Hh,Ss,g.angles[j],job,Av,Ah,hzV,hzH,ds,o)-g.ref[j];if(d<-20)d=-20;if(d>12)d=12;s+=d*a.w;ws+=a.w;}}
+   for(let j=0;j<g.angles.length;j++){let d=antGain(Hh,Ss,g.angles[j],job,Av,Ah,hzV,hzH,ds,o)-g.ref[j];if(d<-20)d=-20;if(d>20)d=20;s+=d*a.w;ws+=a.w;}}
   tot+=s/ws;}
  return tot/job.groups.length;
 }
