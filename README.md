@@ -13,7 +13,7 @@ A free, open-source tool for amateur radio operators in Korea. Tap anywhere in K
   - seawater effect on a vertical: gain over the same site with the sea replaced by land
 - Up to five recommended sites are numbered on the map after refining promising areas on the 30 m grid
 - Antennas: ground-mounted 1/4λ vertical, elevated 1/4λ ground plane, inverted-L (vertical and horizontal lengths set by you), dipole, 2–5 element Yagi or a custom gain
-- Horizontal and inverted-V dipoles accept a true-north wire axis. 0° is north–south and 90° is east–west. Leave the axis blank for the legacy horizontal approximation. Set apex height and the included angle (90–180°) for an inverted-V. At 180° it is equivalent to a horizontal dipole on the same axis.
+- Horizontal and inverted-V dipoles accept a true-north wire axis. 0° is north–south and 90° is east–west. Leave the axis blank to evaluate either dipole broadside toward each target. Set apex height and the included angle (90–180°) for an inverted-V. At 180° it is equivalent to a horizontal dipole on the same axis.
 - At the selected point: skyline, takeoff profile (2/10/16 km) with elevation labels and the distance to the horizon obstacle, elevation pattern, absolute and relative gain table (dBi and Δ), center-bearing and maximum horizon angles at the selected antenna height, and direction wedges on the map scaled by absolute gain (dBi) or by the change versus flat ground (dB). Tap a row of the gain table to switch the target direction. Hover over a map direction wedge (tap on touchscreens) to preview its elevation pattern.
 - Pin a point as A and compare every direction with the point you select next
 - Save the map, the selected point and the gain table as one PNG image
