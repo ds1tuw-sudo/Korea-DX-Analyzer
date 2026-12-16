@@ -5,15 +5,16 @@ A free, open-source tool for amateur radio operators in Korea. Tap anywhere in K
 - Targets: EU, EU long path, NA, NA long path, Caribbean, JA, VK/ZL, SA, AF, plus averages of six regions, of EU·NA·Caribbean, and of all directions
 - Seven heatmaps:
   - terrain gain versus flat ground
-  - vertical versus dipole (blue = vertical better, red = dipole better)
+  - vertical versus horizontal (blue = vertical better, red = horizontal better). Uses the same fixed ±8 dB range as direction A/B
   - horizon angle: how high the terrain blocks the target sector
   - direction coverage: how many of the shown directions beat flat ground
   - two directions A vs B: which of two targets the terrain favours
   - best dipole height: lowest of 5/10/15/20 m that comes within 1 dB of the best height
   - seawater effect on a vertical: gain over the same site with the sea replaced by land
-- Top 5 spots of the current heatmap are numbered on the map and listed under the selected point
+- Up to five recommended sites are numbered on the map after refining promising areas on the 30 m grid
 - Antennas: ground-mounted 1/4λ vertical, elevated 1/4λ ground plane, inverted-L (vertical and horizontal lengths set by you), dipole, 2–5 element Yagi or a custom gain
-- At the selected point: skyline, takeoff profile (10 km or near 2 km) with angle labels, elevation pattern, absolute and relative gain table (dBi and Δ), and direction wedges on the map scaled by absolute gain (dBi) or by the change versus flat ground (dB). Tap a row of the gain table to switch the target direction.
+- Horizontal and inverted-V dipoles accept a true-north wire axis. 0° is north–south and 90° is east–west. Leave the axis blank for the legacy horizontal approximation. Set apex height and the included angle (90–180°) for an inverted-V. At 180° it is equivalent to a horizontal dipole on the same axis.
+- At the selected point: skyline, takeoff profile (2/10/16 km) with elevation labels and the distance to the horizon obstacle, elevation pattern, absolute and relative gain table (dBi and Δ), center-bearing and maximum horizon angles at the selected antenna height, and direction wedges on the map scaled by absolute gain (dBi) or by the change versus flat ground (dB). Tap a row of the gain table to switch the target direction. Hover over a map direction wedge (tap on touchscreens) to preview its elevation pattern.
 - Pin a point as A and compare every direction with the point you select next
 - Save the map, the selected point and the gain table as one PNG image
 - Propagation wheels for every target, with sunrise and sunset ticks for your site and the far end (grey line), 24 hours × 160 m to 6 m, using SFI, K and A (live from NOAA SWPC when reachable), with power and mode set in the wheel section
@@ -21,7 +22,7 @@ A free, open-source tool for amateur radio operators in Korea. Tap anywhere in K
 - Settings: which directions to show, Yagi or extra TX gain, far-end antenna gain, ground type, manual takeoff angles or a looser angle range that includes one more hop, sea-level threshold for tidal flats, coastline overlay, analysis area size (10/18/30 km), bands shown
 - Viewed tiles can be kept in the browser for use where the connection is poor (terrain from the stored copy first; map tiles from the server first)
 - Optional official base maps from VWorld (Korean Ministry of Land) with your own free API key
-- The page address keeps the selected point, band, target and polarisation, so a link opens the same view
+- The page address keeps the selected point, band, target, antenna type, dimensions, and wire geometry
 - Korean (default), English and Japanese interface; works on phones
 
 **The code is completely free.** It is released under the MIT License: use, copy, modify, share and sell it for any purpose. **No map or terrain data is built into the file.** Map tiles and elevation tiles are loaded live from their servers each time, and their providers' credits are shown on the map.
@@ -50,11 +51,13 @@ Point coordinates in the list are approximate and are snapped to the nearby terr
 
 ## Model limits
 
-- Terrain: a two-ray model (direct plus ground reflection). The reflection point is found by the image method on sloped terrain facets, with full seawater or ground Fresnel coefficients (fix suggested by Dominique, F6EPY, in December 2026). Blocked directions get a simple penalty below the horizon. Checked against a JavaScript port of the openHFTA engine on 16 synthetic profiles: on 20 m the median RMS difference in terrain gain fell from 5.4 dB to 3.2 dB, and on uniform slopes and hilltops to 0.6–2 dB. Hills and ridges in front of the antenna, and cliffs some way off, still differ by 5–10 dB, because HFTA also follows diffracted and multiply reflected rays. Profiles reach 16 km. SRTM includes some building and forest height. Use it to screen sites, not as a replacement for HFTA or NEC.
-- Propagation: a simplified model inspired by VOACAP. Sporadic-E and atmospheric noise are not modelled. Confirm operating plans with VOACAP itself.
+- Terrain: the direct field and one valid specular reflection are summed with ground or seawater Fresnel coefficients. A far-field single-edge loss approximation based on ITU-R P.526 attenuates the direct field around obstructions. The model omits diffraction phase, additional reflections and lateral terrain. Profiles reach 16 km; the DEM can include buildings and trees. Use it to screen sites, and compare with a more complete terrain model for critical paths.
+- Missing terrain is shown in gray. Affected profiles are excluded from scoring.
+- Dipoles are modelled as resonant half-wave, center-fed thin wires with sinusoidal current. Terrain is evaluated at the feed-point height using separate horizontal and vertical reflected fields. Near-ground coupling and matching losses are outside this approximation.
+- Propagation: a simplified model inspired by VOACAP. Sporadic-E and atmospheric noise are not modelled. For dates other than today, the wheel shows its best bands for the selected date. NOAA inputs remain as set in the space-weather panel.
 - AWS Terrain Tiles often record tidal flats and shallow water just above 0 m, so they look like land. Raise the sea-level threshold (1–3 m on the west and south coasts) and check with the coastline overlay. The heatmap is computed every 60–150 m and interpolated for display.
 - Inverted-L: radiation is split between a vertical and a horizontal part in proportion to the squared standing-wave current on each part. This is a rough estimate, not a NEC model. The elevated ground plane is modelled with a fixed 0.5 dB radial loss.
-- Takeoff-angle bands use the lowest-order F2 mode (fewest hops, each at most 4,000 km) across F2 heights of 250–350 km, with 1° below and 2° above. The loose option extends the top of the band to the angle of a mode with one more hop. You can also override them per target in Settings.
+- Takeoff-angle bands use the lowest-order F2 mode (fewest hops, each at most 4,000 km) across F2 heights of 250–350 km, with 1° below and 2° above. The loose option extends the top of the band to the angle of a mode with one more hop. The Settings override applies to the selected band and target. Geometry is used for terrain scoring. The charts mark hop angles chosen by the propagation model for hourly slots at REL ≥ 50%, using the selected band and date.
 - SA is close to the antipode of Korea, so its bearing sector is very wide.
 
 ## 한국어 요약
